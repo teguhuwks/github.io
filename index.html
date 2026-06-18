@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wizard Interaktif: Algoritma FIFO (First-In, First-Out)</title>
+    <meta name="description" content="Panduan belajar langkah demi langkah tentang Algoritma FIFO dan Queue dengan visualisasi canvas interaktif, suara narasi, kuis, dan studi kasus.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="wizard-container">
+        <!-- LEFT COLUMN: Materials, Controls, Navigation -->
+        <aside class="left-panel">
+            <!-- Header -->
+            <header class="panel-header">
+                <div class="logo-group">
+                    <div class="logo-box">Q</div>
+                    <div class="logo-info">
+                        <h1>EduQueue</h1>
+                        <p>Belajar FIFO & Antrean</p>
+                    </div>
+                </div>
+                <div class="header-badges">
+                    <div class="dot" id="sfx-indicator" style="width:10px; height:10px; background:var(--accent-emerald); border-radius:50%; box-shadow:0 0 8px var(--accent-emerald); cursor:pointer;" title="Klik untuk bisukan efek suara"></div>
+                </div>
+            </header>
+
+            <!-- Sticky Narration Panel -->
+            <div style="padding: 16px 32px 0 32px;">
+                <div class="audio-player-card">
+                    <div class="audio-info">
+                        <div class="audio-icon-btn" id="audio-icon-btn">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M11.536 14.01A8.473 8.473 0 0 0 14 8c0-2.29-.904-4.37-2.37-5.914l-.707.707A7.476 7.476 0 0 1 13 8c0 2.016-.723 3.864-1.936 5.303l.672.707zm-2.39-2.39A5.474 5.474 0 0 0 11 8c0-1.51-.5-2.882-1.34-4.004l-.707.707a4.48 4.48 0 0 1 1.047 3.297 4.48 4.48 0 0 1-1.047 3.297l.707.707zM2 9.25a.75.75 0 0 1 .75-.75h1.303l3.22 3.22a.75.75 0 0 0 1.28-.53V3.81a.75.75 0 0 0-1.28-.53L4.053 6.5H2.75A.75.75 0 0 1 2 5.75v3.5z"/></svg>
+                        </div>
+                        <div class="audio-details">
+                            <h4 id="audio-guide-title">Asisten Suara</h4>
+                            <p id="audio-guide-status">Siap membacakan materi</p>
+                        </div>
+                    </div>
+                    <div class="audio-ctrls">
+                        <button class="audio-btn" id="btn-play-tts" title="Putar suara">
+                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/></svg>
+                        </button>
+                        <button class="audio-btn" id="btn-pause-tts" title="Jeda suara" style="display:none;">
+                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 3.5A1.5 1.5 0 0 1 7 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5zm5 0A1.5 1.5 0 0 1 12 5v6a1.5 1.5 0 0 1-3 0V5a1.5 1.5 0 0 1 1.5-1.5z"/></svg>
+                        </button>
+                        <button class="audio-btn" id="btn-stop-tts" title="Matikan">
+                            <svg width="12" height="12" fill="currentColor" viewBox="0 0 16 16"><path d="M5 3.5h6A1.5 1.5 0 0 1 12.5 5v6a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 11V5A1.5 1.5 0 0 1 5 3.5z"/></svg>
+                        </button>
+                        <select class="audio-speed" id="tts-speed" title="Kecepatan suara">
+                            <option value="0.75">0.75x</option>
+                            <option value="1" selected>1.0x</option>
+                            <option value="1.25">1.25x</option>
+                            <option value="1.5">1.5x</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scrollable Materials Body -->
+            <div class="panel-body">
+                <!-- STEP 1: Pengenalan FIFO -->
+                <div class="step-content active" data-step="0">
+                    <h2>Langkah 1: <span>Prinsip FIFO</span></h2>
+                    <p>
+                        <strong>FIFO</strong> adalah singkatan dari <strong>First-In, First-Out</strong> (Masuk Pertama, Keluar Pertama). Ini adalah metode pengaturan data di mana elemen yang <em>pertama kali masuk</em> ke dalam sistem akan menjadi elemen yang <em>pertama kali diproses dan dikeluarkan</em>.
+                    </p>
+                    <p>
+                        Di sebelah kanan, Anda dapat melihat visualisasi pipa data sederhana. Elemen yang dimasukkan dari kiri akan meluncur menuju ujung kanan pipa untuk keluar. Ini adalah cara termudah membayangkan prinsip FIFO!
+                    </p>
+                    <div class="highlight-box">
+                        <strong style="color: var(--primary-cyan); font-size:14px; display:block; margin-bottom:4px;">💡 Inti Konsep:</strong>
+                        <span style="font-size:13px; color: var(--text-muted);">Tidak ada elemen yang bisa menyerobot antrean. Urutan pemrosesan selalu sama persis dengan urutan kedatangan.</span>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Struktur Data Queue -->
+                <div class="step-content" data-step="1">
+                    <h2>Langkah 2: <span>Struktur Queue</span></h2>
+                    <p>
+                        Dalam pemrograman, algoritma FIFO diwujudkan melalui struktur data bernama <strong>Queue (Antrean)</strong>.
+                    </p>
+                    <p>
+                        Struktur ini dikontrol oleh dua penunjuk (pointer) utama:
+                        <br>• <strong>FRONT (Depan):</strong> Menunjuk pada data paling depan yang siap dikeluarkan.
+                        <br>• <strong>REAR (Belakang):</strong> Menunjuk pada lokasi data terakhir yang baru saja masuk.
+                    </p>
+                    <div class="highlight-box">
+                        <p style="font-size:13px; margin: 0; color: var(--text-muted);">
+                            Perhatikan ilustrasi di kanan! Pointer <strong>FRONT</strong> digambarkan dengan warna <span style="color: var(--primary-cyan); font-weight:bold;">Cyan</span> dan pointer <strong>REAR</strong> digambarkan dengan warna <span style="color: var(--secondary-purple); font-weight:bold;">Ungu</span>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Operasi Sandbox Interaktif -->
+                <div class="step-content" data-step="2">
+                    <h2>Langkah 3: <span>Uji Operasi</span></h2>
+                    <p>
+                        Queue FIFO memiliki dua operasi dasar yang menjaga keteraturan antrean:
+                        <br><strong>1. Enqueue:</strong> Menambahkan data baru di posisi paling belakang (Rear).
+                        <br><strong>2. Dequeue:</strong> Menghapus/mengeluarkan data dari posisi terdepan (Front).
+                    </p>
+                    <p>
+                        Cobalah sendiri! Gunakan panel di bawah ini untuk menambahkan data atau mengeluarkan data untuk melihat pergeseran pointer.
+                    </p>
+                    
+                    <div class="step-ui-box">
+                        <h4 style="font-size: 13px; color: var(--primary-cyan); font-family: var(--font-mono);">SIMULATOR SANDBOX:</h4>
+                        <div class="input-row">
+                            <input type="text" id="sandbox-input" placeholder="Masukkan nama/angka (cth: A)" maxlength="10">
+                            <button class="btn-cyan" id="btn-sandbox-enqueue">Enqueue</button>
+                        </div>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                            <button class="btn-purple" id="btn-sandbox-dequeue">Dequeue</button>
+                            <button class="btn-danger-outline" id="btn-sandbox-clear">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Studi Kasus Nyata -->
+                <div class="step-content" data-step="3">
+                    <h2>Langkah 4: <span>Studi Kasus Nyata</span></h2>
+                    <p>
+                        Algoritma FIFO digunakan secara luas pada sistem komputer dan kehidupan sehari-hari:
+                    </p>
+                    <p>
+                        • <strong>Printer Spooler:</strong> Dokumen yang dikirim lebih dulu ke printer akan dicetak pertama kali.
+                        <br>• <strong>OS Task Scheduling:</strong> Sistem operasi memproses tugas CPU dengan skema <em>First-Come, First-Served</em> (FCFS).
+                    </p>
+                    <p>
+                        Gunakan tombol di bawah ini untuk menjalankan simulasi otomatis dari kedua skenario di atas pada layar kanan:
+                    </p>
+                    
+                    <div class="step-ui-box">
+                        <h4 style="font-size: 13px; color: var(--secondary-purple); font-family: var(--font-mono);">JALANKAN DEMO NYATA:</h4>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+                            <button class="btn-outline" id="btn-case-printer">Printer Spooler</button>
+                            <button class="btn-outline" id="btn-case-cpu">CPU Scheduling</button>
+                        </div>
+                        <button class="btn-cyan" id="btn-case-auto" style="width:100%;">Mulai Aliran Aliran Data</button>
+                        
+                        <div class="slider-group">
+                            <div class="slider-meta">
+                                <span>Kecepatan Animasi:</span>
+                                <span id="val-speed-anim">1.0s</span>
+                            </div>
+                            <input type="range" id="slider-speed-anim" min="0.2" max="3" step="0.1" value="1.0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 5: Penjelasan Video -->
+                <div class="step-content" data-step="4">
+                    <h2>Langkah 5: <span>Video Edukasi</span></h2>
+                    <p>
+                        Untuk memperdalam pemahaman Anda tentang Struktur Data Queue dan penerapannya, tontonlah video penjelasan singkat mengenai antrean di sisi kanan.
+                    </p>
+                    <p>
+                        Video ini menjelaskan secara visual bagaimana elemen bergerak masuk dan keluar di memori komputer, serta perbandingan singkat dengan struktur data lainnya.
+                    </p>
+                    <div class="highlight-box" style="margin-bottom:0;">
+                        <strong style="color: var(--primary-cyan); font-size:13px; display:block; margin-bottom:4px;">Tontonan Direkomendasikan:</strong>
+                        <span style="font-size:12px; color:var(--text-muted);">Perhatikan pergerakan pointer depan (Front) dan belakang (Rear) saat elemen ditambahkan pada penjelasan video.</span>
+                    </div>
+                </div>
+
+                <!-- STEP 6: Kuis Evaluasi -->
+                <div class="step-content" data-step="5">
+                    <h2>Langkah 6: <span>Kuis Evaluasi</span></h2>
+                    <p>
+                        Mari kita uji pemahaman Anda tentang konsep FIFO yang baru saja dipelajari. Jawab pertanyaan kuis di bawah ini:
+                    </p>
+                    
+                    <!-- Quiz Body Wrapper -->
+                    <div class="step-ui-box" id="quiz-ui-box">
+                        <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-glass); padding-bottom:8px; margin-bottom:10px;">
+                            <span style="font-size:11px; color:var(--text-muted); font-family:var(--font-mono);" id="quiz-lbl-progress">Soal 1/3</span>
+                            <span style="font-size:11px; color:var(--primary-cyan); font-family:var(--font-mono);" id="quiz-lbl-score">Skor: 0</span>
+                        </div>
+                        <p id="quiz-txt-question" style="font-size:14px; font-weight:600; margin-bottom:12px; color:var(--text-light);">Memuat pertanyaan...</p>
+                        <div class="quiz-options" id="quiz-options-container"></div>
+                        <div class="quiz-feedback" id="quiz-feedback-box">Umpan balik jawaban...</div>
+                        
+                        <div style="display:flex; justify-content:flex-end; margin-top:8px;">
+                            <button class="btn-cyan" id="btn-quiz-next" style="display:none; padding:8px 16px; font-size:13px;">Lanjut</button>
+                            <button class="btn-purple" id="btn-quiz-restart" style="display:none; padding:8px 16px; font-size:13px;">Ulangi Kuis</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left Panel Navigation Footer -->
+            <footer class="panel-footer">
+                <button class="btn-outline" id="btn-step-prev" disabled>Kembali</button>
+                <div class="progress-dots" id="step-dots"></div>
+                <button class="btn-cyan" id="btn-step-next">Lanjut</button>
+            </footer>
+        </aside>
+
+        <!-- RIGHT COLUMN: Interactive Illustrations (Canvas / Video iframe) -->
+        <main class="right-panel">
+            <section class="visualizer-card pulse-glow-border">
+                <header class="visualizer-header">
+                    <div class="visualizer-title" id="visualizer-title-text">Ilustrasi Algoritma FIFO</div>
+                    <div class="indicator-badge" id="visualizer-badge">PENGANTAR</div>
+                </header>
+                
+                <div class="canvas-container">
+                    <canvas id="fifoCanvas"></canvas>
+                    
+                    <!-- Iframe Video Container (hidden by default, positioned absolute) -->
+                    <div class="video-container" id="iframe-video-container">
+                        <div class="video-wrapper">
+                            <!-- Embedded Indonesian Queue Video -->
+                            <iframe id="video-iframe" 
+                                    src="" 
+                                    title="Struktur Data Queue FIFO" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
